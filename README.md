@@ -33,6 +33,7 @@ Scripting Backend setting for the Unity project.
 
 - 0: "Mono" (default)
 - 1: "IL2CPP"
+- 3: "CoreCLR" (experimental, Unity 6000.7 or later)
 
 ### il2cpp-code-generation
 

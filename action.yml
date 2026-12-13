@@ -12,7 +12,7 @@ inputs:
     required: false
     default: '0'
   scripting-backend:
-    description: 'Scripting Backend setting for the Unity project. 0: "Mono" (default), 1: "IL2CPP".'
+    description: 'Scripting Backend setting for the Unity project. 0: "Mono" (default), 1: "IL2CPP", 3: "CoreCLR" (experimental, Unity 6000.7 or later).'
     required: false
     default: '0'
   il2cpp-code-generation:
