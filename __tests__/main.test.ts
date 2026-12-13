@@ -67,26 +67,31 @@ test.each(['test2/testProject~', '.'])(
   }
 )
 
-test('test set scripting-backend', async () => {
-  const project_path = 'test2/testProject~'
+test.each(['1', '3'])(
+  'test set scripting-backend %s',
+  async scriptingBackend => {
+    const project_path = 'test2/testProject~'
 
-  process.env['INPUT_PROJECT-PATH'] = project_path
-  process.env['INPUT_SCRIPTING-BACKEND'] = '1'
-  process.env['GITHUB_WORKSPACE'] = test_dir()
+    process.env['INPUT_PROJECT-PATH'] = project_path
+    process.env['INPUT_SCRIPTING-BACKEND'] = scriptingBackend
+    process.env['GITHUB_WORKSPACE'] = test_dir()
 
-  await run()
+    await run()
 
-  const actualPath = path.join(
-    test_dir(),
-    project_path,
-    'ProjectSettings',
-    'ProjectSettings.asset'
-  )
-  const actual = fs.readFileSync(actualPath, 'utf8')
-  expect(actual).toEqual(
-    expect.stringContaining('scriptingBackend:\n    Standalone: 1')
-  )
-})
+    const actualPath = path.join(
+      test_dir(),
+      project_path,
+      'ProjectSettings',
+      'ProjectSettings.asset'
+    )
+    const actual = fs.readFileSync(actualPath, 'utf8')
+    expect(actual).toEqual(
+      expect.stringContaining(
+        `scriptingBackend:\n    Standalone: ${scriptingBackend}`
+      )
+    )
+  }
+)
 
 test('test set il2cpp-code-generation', async () => {
   const project_path = 'test2/testProject~'
