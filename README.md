@@ -141,6 +141,13 @@ Resulting project structure:
 
 MIT License
 
+### Third-party notices
+
+The project template bundles the following third-party files:
+
+- `dist/UnityProject~/Assets/TextMesh Pro/` (TextMesh Pro Essential Resources): [Unity Companion License](https://unity.com/legal/licenses/unity-companion-license). See `LICENSE.md` in the directory.
+- `dist/UnityProject~/Assets/TextMesh Pro/Fonts/LiberationSans.ttf`: SIL Open Font License 1.1. See `LiberationSans - OFL.txt` in the same directory.
+
 
 ## How to contribute
 
